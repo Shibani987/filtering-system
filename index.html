@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Filtering System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Smart Filter</p>
+        <h1>Find the right gear faster.</h1>
+      </div>
+      <p class="summary" id="summaryText">Showing all products</p>
+    </header>
+
+    <section class="layout" aria-label="Product filtering system">
+      <aside class="filters" aria-label="Filters">
+        <div class="filter-header">
+          <h2>Filters</h2>
+          <button class="text-button" id="resetButton" type="button">Reset</button>
+        </div>
+
+        <label class="field" for="searchInput">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Search headphones, bags..." autocomplete="off">
+        </label>
+
+        <fieldset class="filter-group">
+          <legend>Category</legend>
+          <div class="chip-list" id="categoryFilters"></div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Availability</legend>
+          <label class="check-row">
+            <input id="stockFilter" type="checkbox">
+            <span>In stock only</span>
+          </label>
+          <label class="check-row">
+            <input id="saleFilter" type="checkbox">
+            <span>On sale</span>
+          </label>
+        </fieldset>
+
+        <label class="field" for="priceRange">
+          <span>Max price: <strong id="priceValue">$250</strong></span>
+          <input id="priceRange" type="range" min="40" max="250" value="250" step="10">
+        </label>
+
+        <label class="field" for="ratingSelect">
+          <span>Minimum rating</span>
+          <select id="ratingSelect">
+            <option value="0">Any rating</option>
+            <option value="4">4.0 and up</option>
+            <option value="4.5">4.5 and up</option>
+            <option value="4.8">4.8 and up</option>
+          </select>
+        </label>
+      </aside>
+
+      <section class="catalog" aria-live="polite">
+        <div class="catalog-tools">
+          <div class="active-tags" id="activeTags"></div>
+          <label class="sort-field" for="sortSelect">
+            <span>Sort</span>
+            <select id="sortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="rating">Highest rated</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <h2>No matching products</h2>
+          <p>Adjust the filters or clear them to see the full catalogue again.</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
